@@ -1,18 +1,23 @@
-// Array ichidagi har bir raqam uchun raqamning o'zi va uning kvadratidan tashkil topgan object hosil qilib qaytarsin.
+// Task N
+function palindromeCheck(word: String) {
+    return word === word.split("").reverse().join("");
+};
+console.log("arra:", palindromeCheck("arra"))
+console.log("bolta:", palindromeCheck("bolta"))
 
-// Masalan: getSquareNumbers([1, 2, 3]) return [{number: 1, square: 1}, ...]
+
 
 // TASK M
 
-function getSquareNumbers(num: number[]) {
-    return num.map((number) => {
-        return {
-            number: number,
-            square: number ** 2
-        }
-    });
-}
-console.log(getSquareNumbers([1, 3, 6]))
+// function getSquareNumbers(num: number[]) {
+//     return num.map((number) => {
+//         return {
+//             number: number,
+//             square: number ** 2
+//         }
+//     });
+// }
+// console.log(getSquareNumbers([1, 3, 6]))
 
 //TASK L
 
