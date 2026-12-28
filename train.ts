@@ -1,9 +1,26 @@
+// Task O
+
+function sum([...a]) {
+    let b = a.reduce((acc, value) => {
+        if (typeof value === "number") {
+            return acc + value;
+        }
+        else {
+            return acc;
+        }
+
+    }, 0);
+    return b;
+}
+console.log(sum([2, 2, 7, "5", true]))
+
+
 // Task N
-function palindromeCheck(word: String) {
-    return word === word.split("").reverse().join("");
-};
-console.log("arra:", palindromeCheck("arra"))
-console.log("bolta:", palindromeCheck("bolta"))
+// function palindromeCheck(word: String) {
+//     return word === word.split("").reverse().join("");
+// };
+// console.log("arra:", palindromeCheck("arra"))
+// console.log("bolta:", palindromeCheck("bolta"))
 
 
 
