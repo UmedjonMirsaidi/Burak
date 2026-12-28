@@ -15,7 +15,7 @@ const memberSchema = new Schema(
             default: MemberStatus.ACTIVE
         },
 
-        memberNick: {
+        memberUsername: {
             type: String,
             index: { unique: true, sparse: true },
             required: true,
