@@ -27,3 +27,7 @@ export interface MemberInput {
     memberAddress?: string;
     memberPoints?: number;
 }
+export interface LoginInput {
+    memberUsername: string;
+    memberPassword: string;
+}

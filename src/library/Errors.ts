@@ -14,6 +14,9 @@ export enum Message {
     N0_DATA_FOUND = "No data found",
     CREATE_FAILED = "Create failed",
     UPDATE_FAILED = "Update failed",
+    NO_SUCH_USERNAME_FOUND = "No such username found",
+    WRONG_PASSWORD = "Wrong Password",
+    USED_USERNAME_PHONE = "This username or phone number already used",
 }
 class Errors extends Error {
     public code: HttpCode;

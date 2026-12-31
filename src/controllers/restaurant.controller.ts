@@ -1,7 +1,7 @@
 import { Request, Response } from "express"
 import { T } from "../library/types/common";
 import MemberService from "../modules/Member.service";
-import { MemberInput } from "../library/types/member";
+import { MemberInput, LoginInput } from "../library/types/member";
 import { MemberType } from "../library/enums/member.enum";
 
 
@@ -25,10 +25,16 @@ restaurantController.getLogin = (req: Request, res: Response) => {
     }
 };
 
-restaurantController.loginProcess = (req: Request, res: Response) => {
+restaurantController.loginProcess = async (req: Request, res: Response) => {
     try {
-        console.log("Login Process")
-        res.send("Log in Process")
+        console.log("Login Process");
+        console.log("body:", req.body);
+        const input: LoginInput = req.body;
+
+        const memberService = new MemberService();
+        const result = await memberService.loginProcess(input);
+
+        res.send(result);
     } catch (err) {
         console.log("Error on connecting Log in Process", err)
     }
