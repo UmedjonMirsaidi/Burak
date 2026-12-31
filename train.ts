@@ -1,18 +1,25 @@
+// Task P
+
+function objectToArray(obj: Record<string, number>): [string, number][] {
+    return Object.entries(obj);
+}
+
+console.log(objectToArray({ a: 10, b: 20 }));
 // Task O
 
-function sum([...a]) {
-    let b = a.reduce((acc, value) => {
-        if (typeof value === "number") {
-            return acc + value;
-        }
-        else {
-            return acc;
-        }
+// function sum([...a]) {
+//     let b = a.reduce((acc, value) => {
+//         if (typeof value === "number") {
+//             return acc + value;
+//         }
+//         else {
+//             return acc;
+//         }
 
-    }, 0);
-    return b;
-}
-console.log(sum([2, 2, 7, "5", true]))
+//     }, 0);
+//     return b;
+// }
+// console.log(sum([2, 2, 7, "5", true]))
 
 
 // Task N
