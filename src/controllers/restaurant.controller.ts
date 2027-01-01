@@ -8,10 +8,11 @@ import { MemberType } from "../library/enums/member.enum";
 
 const restaurantController: T = {};
 const memberService = new MemberService();
+
 restaurantController.getHome = (req: Request, res: Response) => {
     try {
         console.log("getHome")
-        res.send("Home Page");
+        res.render("home");
     } catch (err) {
         console.log("Error on connecting Home Page", err);
     }
