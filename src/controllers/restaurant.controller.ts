@@ -7,6 +7,7 @@ import { MemberType } from "../library/enums/member.enum";
 
 
 const restaurantController: T = {};
+const memberService = new MemberService();
 restaurantController.getHome = (req: Request, res: Response) => {
     try {
         console.log("getHome")
@@ -30,10 +31,8 @@ restaurantController.loginProcess = async (req: Request, res: Response) => {
         console.log("Login Process");
         console.log("body:", req.body);
         const input: LoginInput = req.body;
-
-        const memberService = new MemberService();
         const result = await memberService.loginProcess(input);
-
+        // To Do: Session Authentication
         res.send(result);
     } catch (err) {
         console.log("Error on connecting Log in Process", err)
@@ -57,10 +56,8 @@ restaurantController.signupProcess = async (req: Request, res: Response) => {
 
         const newMember: MemberInput = req.body;
         newMember.memberType = MemberType.RESTAURANT;
-
-        const memberSevice = new MemberService();
-        const result = await memberSevice.signupProcess(newMember);
-
+        const result = await memberService.signupProcess(newMember);
+        // To Do: Session Authentication
         res.send(result);
     } catch (err) {
         console.log("Error on connecting Sign up Process", err)

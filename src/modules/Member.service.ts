@@ -9,6 +9,36 @@ class MemberService {
     constructor() {
         this.memberModel = MemberModel;
     }
+
+    public async signup(input: MemberInput): Promise<Member> {
+        const salt = await bcrypt.genSalt();
+        input.memberPassword = await bcrypt.hash(input.memberPassword, salt);
+        try {
+            const result = await this.memberModel.create(input);
+            result.memberPassword = "";
+            return result.toJSON();
+        } catch (err) {
+            console.error("Error, model:signup")
+            throw new Errors(HttpCode.BAD_REQUEST, Message.USED_USERNAME_OR_PHONE);
+        }
+    }
+
+    public async login(input: LoginInput): Promise<Member> {
+        // memberStatus later
+        const member = await this.memberModel
+            .findOne(
+                { memberUsername: input.memberUsername },
+                { _id: 1, memberUsername: 1, memberPassword: 1 })
+            .exec();
+        if (!member) throw new Errors(HttpCode.NOT_FOUND, Message.NO_SUCH_USERNAME_FOUND);
+
+        const isMatch = await bcrypt.compare(input.memberPassword, member.memberPassword);
+        if (!isMatch) throw new Errors(HttpCode.UNAUTHORIZED, Message.WRONG_PASSWORD);
+
+        return await this.memberModel.findById(member._id).exec()
+    }
+
+
     public async signupProcess(input: MemberInput): Promise<Member> {
         const exist = await this.memberModel
             .findOne({ memberType: MemberType.RESTAURANT })
@@ -34,7 +64,7 @@ class MemberService {
         const member = await this.memberModel
             .findOne(
                 { memberUsername: input.memberUsername },
-                { memberUsername: 1, memberPassword: 1 })
+                { _id: 1, memberUsername: 1, memberPassword: 1 })
             .exec();
         if (!member) throw new Errors(HttpCode.NOT_FOUND, Message.NO_SUCH_USERNAME_FOUND);
 

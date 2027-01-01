@@ -16,11 +16,16 @@ export enum Message {
     UPDATE_FAILED = "Update failed",
     NO_SUCH_USERNAME_FOUND = "No such username found",
     WRONG_PASSWORD = "Wrong Password",
-    USED_USERNAME_PHONE = "This username or phone number already used",
+    USED_USERNAME_OR_PHONE = "This username or phone number already used",
 }
 class Errors extends Error {
     public code: HttpCode;
     public message: Message;
+    static standard = {
+        code: HttpCode.INTERNAL_SERVER_ERROR,
+        message: Message.SOMETHING_WENT_WRONG,
+    }
+
     constructor(statusCode: HttpCode, statusMessage: Message) {
         super();
         this.code = statusCode;
