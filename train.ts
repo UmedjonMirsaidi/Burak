@@ -1,11 +1,22 @@
-// Task P
+// Task Q
 
-function objectToArray(obj: Record<string, number>): [string, number][] {
-    return Object.entries(obj);
+function hasProperty(obj: object, property: string): boolean {
+    return Object.keys(obj).includes(property);
 }
 
-console.log(objectToArray({ a: 10, b: 20 }));
-// Task O
+console.log(hasProperty({ name: "BMW" }, "name")); // true
+console.log(hasProperty({ name: "BMW" }, "age"));  // false
+
+
+
+// Task P
+
+// function objectToArray(obj: Record<string, number>): [string, number][] {
+//     return Object.entries(obj);
+// }
+
+// console.log(objectToArray({ a: 10, b: 20 }));
+// // Task O
 
 // function sum([...a]) {
 //     let b = a.reduce((acc, value) => {
